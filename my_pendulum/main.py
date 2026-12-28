@@ -1,10 +1,16 @@
 from manim import *
-class DefaultTemplate(Scene):
-    def construct(self):
-        circle = Circle()
-        square = Square()
+from utils.doub_pend import calculate_angle
 
-        self.play(Create(square))
-        self.play(square.animate.rotate(PI/4))
-        self.play(Transform(square, circle))
-        self.play(circle.animate.set_fill(PINK, opacity=0.5))
+
+class UsingRotate(Scene):
+    def construct(self):
+        line = Line(UP, DOWN).shift(UP * 2)
+        for i in calculate_angle():
+            self.play(
+                Rotate(
+                    line,
+                    angle=i,
+                    about_point=UP,
+                    rate_func=linear,
+                ),
+            )

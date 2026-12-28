@@ -1,4 +1,4 @@
 ipynb_checkpoints/
 my_pendulum/media/
-my_pendulum/__pycache__
+__pycache__/
 venv/
